@@ -110,6 +110,13 @@ COATING_EXT = ["None", "Epoxy", "PU"]
 COATING_INT = ["None", "PTFE Lining"]
 MATERIAL_SPEC = ["A106", "A312", "A333", "A358"]
 MATERIAL_GRADE = ["Gr.B", "TP316/316L", "TP304/304L", "Gr.6", "Gr.3"]
+# Grades that belong to each ASTM pipe specification (A358 grades carry no "TP").
+SPEC_GRADES = {
+    "A106": ["Gr.B"],
+    "A312": ["TP316/316L", "TP304/304L"],
+    "A333": ["Gr.6", "Gr.3"],
+    "A358": ["316/316L", "304/304L"],
+}
 
 # Damage mechanisms and simplified grouping for RBI style features
 DM_INTERNAL = [
@@ -272,7 +279,9 @@ def make_pipe_attrs(service: str) -> Dict:
     dt_c = ot_c + random.uniform(5, 80)
 
     material_spec = random.choice(MATERIAL_SPEC)
-    material_grade = random.choice(MATERIAL_GRADE)
+    # same draw as before, mapped onto a grade the drawn specification actually has
+    grades = SPEC_GRADES[material_spec]
+    material_grade = grades[MATERIAL_GRADE.index(random.choice(MATERIAL_GRADE)) % len(grades)]
     piping_class = random.choice(PIPING_CLASSES)
 
     dn_in = random.choice([1, 2, 3, 4, 6, 8, 10, 12, 14, 16])

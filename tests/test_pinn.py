@@ -63,3 +63,15 @@ def test_heldout_susceptibility_beats_constant(scc_df):
 
 def test_operating_temperature_never_above_design(scc_df):
     assert (scc_df["Operating Temperature (deg. C)"] <= scc_df["Design Temperature (deg. C)"]).all()
+
+
+def test_material_grade_belongs_to_specification(scc_df):
+    # ASTM A106 (Grade B), A312 (TP304/316), A333 (Grades 3, 6), A358 (304/316)
+    real = {
+        "A106": {"Gr.B"},
+        "A312": {"TP316/316L", "TP304/304L"},
+        "A333": {"Gr.6", "Gr.3"},
+        "A358": {"316/316L", "304/304L"},
+    }
+    for spec, grade in zip(scc_df["Material Spec (Main Lines)"], scc_df["Material Grade (Main Lines)"]):
+        assert grade in real[spec], (spec, grade)
