@@ -80,7 +80,7 @@ Printed at the end of each run. 100 synthetic scenarios, 80 for training, 20 hel
 | SCC susceptibility (0–1) | 0.271 | 0.352 |
 | Crack depth at 5 years (mm) | 15.67 | 4.26 |
 
-The susceptibility head beats the baseline. The crack depth rollout does not: it fits the training rows (RMSE 0.26 mm) but fails on held-out rows, and 2 of the 20 reach the 50 mm cap. Over 5 different splits, susceptibility beat the baseline every time (0.168–0.291 against 0.288–0.377, one of them by a small margin) and depth lost every time (5.42–15.67 mm against 3.33–4.94 mm).
+The susceptibility head beats the baseline. The crack depth rollout does not: it fits the training rows (RMSE 0.26 mm) but fails on held-out rows, and 2 of the 20 reach the 50 mm cap. Over 5 different splits (seeds 1, 2, 3, 4 and 42), susceptibility beat the baseline every time (0.168–0.291 against 0.288–0.377, one of them by a small margin) and depth lost every time (5.42–15.67 mm against 3.33–4.94 mm).
 
 ## Model Equations
 
