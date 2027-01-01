@@ -171,6 +171,8 @@ Written next to the script:
 - $\ln C$ and $m$ are free for each row, so the Paris law fixes the shape of the growth curve, not its rate.
 - The soft penalty does not hold $m$ in its band: 0 of 20 held-out rows have $m$ in $[2, 6]$ (at most 15% over 5 splits).
 - Training and test data are synthetic. No result here is validated against inspection data.
+- The damage mechanism label is drawn at random, independently of material, service and chemistry. In the 100 scenarios, 18 of 42 Cl-SCC rows are on carbon steel specifications (A106, A333), although chloride SCC is normally an austenitic stainless steel mechanism, and 1 of 5 sulfide stress cracking rows has 0 ppmv H2S.
+- The 5-year depth depends on the 49-step explicit rollout. Integrating the same trained parameters with 4900 steps moves the RMSE from 0.26 to 0.37 mm on training rows and from 15.67 to 15.92 mm on held-out rows.
 
 ## Future Extensions
 
