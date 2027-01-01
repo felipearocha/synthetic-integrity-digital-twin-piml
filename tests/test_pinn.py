@@ -59,3 +59,7 @@ def test_training_is_reproducible(scc_df):
 def test_heldout_susceptibility_beats_constant(scc_df):
     m = S.train_pinn_demo(scc_df)["metrics"]
     assert m["susceptibility_rmse"] < m["susceptibility_rmse_constant"]
+
+
+def test_operating_temperature_never_above_design(scc_df):
+    assert (scc_df["Operating Temperature (deg. C)"] <= scc_df["Design Temperature (deg. C)"]).all()

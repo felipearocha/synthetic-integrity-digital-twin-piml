@@ -361,7 +361,11 @@ def simulate_scc_alternatives(n: int = 100) -> pd.DataFrame:
             attrs["Damage Mechanism as per Corrosion Study"] = "Cl-SCC"
             # push chloride and temp higher
             attrs["Chloride (mg/L)"] = int(clamp(attrs["Chloride (mg/L)"] + random.randint(150, 450), 0, 900))
-            attrs["Operating Temperature (deg. C)"] = float(clamp(attrs["Operating Temperature (deg. C)"] + random.uniform(20, 70), 10, 220))
+            ot_base = attrs["Operating Temperature (deg. C)"]
+            attrs["Operating Temperature (deg. C)"] = float(clamp(ot_base + random.uniform(20, 70), 10, 220))
+            # design temperature moves with it, keeping the drawn margin
+            rise = attrs["Operating Temperature (deg. C)"] - ot_base
+            attrs["Design Temperature (deg. C)"] = round(attrs["Design Temperature (deg. C)"] + rise, 1)
             attrs["pH"] = float(clamp(attrs["pH"] - random.uniform(0.3, 1.5), 3.0, 9.5))
             # recompute SCC proxy
             chlor = float(attrs["Chloride (mg/L)"])
