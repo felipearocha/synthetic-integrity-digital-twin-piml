@@ -164,6 +164,12 @@ Written next to the script:
 - `synthetic_refinery_unit_3d.html`
 - `pinn_checkpoint.pt` (PINN demo only)
 
+## Validation status
+
+**Not validated against measurements.** The tests are verification of the code. The held-out errors in [PINN Demo Results](#pinn-demo-results) compare the network with synthetic targets from the same script, not with inspection or laboratory data.
+
+Validation would need, for real SCC cases: crack depths measured at two or more inspection dates, with material, temperature, chloride, H2S, pH, stress and pressure-cycle history, and inspected items found free of cracking to test the susceptibility score.
+
 ## Limitations
 
 - The PINN demo is an architecture demo, not a predictor. Its crack depth rollout loses to a constant baseline on held-out rows.
