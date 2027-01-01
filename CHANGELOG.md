@@ -12,9 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PINN demo: relative residual and rescaled ln(C); the crack depth no longer stays at its initial value.
 - PINN demo: seeded training, and held-out metrics against a constant baseline are printed. Held-out depth still loses to the baseline.
 - Script runs without PyTorch; `--no-ml` added.
+- Synthetic data: the forced Cl-SCC scenarios raise design temperature together with operating temperature (22 of 100 rows had operating above design, now 0).
+- Synthetic data: material grade now belongs to the drawn specification (63 of 100 scenario rows and 57 of 90 piping rows had a pairing such as A106 TP316/316L, now 0). Random draws are unchanged, so PINN metrics are identical.
 
 ### Tests
-- First test suite (5 tests), run in CI.
+- First test suite (7 tests), run in CI.
 
 ### Docs
 - docs(license): normalize LICENSE to canonical MIT (strip leading blank line that confused GitHub auto-detection)
